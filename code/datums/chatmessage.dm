@@ -167,7 +167,8 @@
 	var/complete_text = "<span class='center [extra_classes.Join(" ")]' style='color: [tgt_color]'>[owner.say_emphasis(text)]</span>"
 	if(!owned_by) // The client has been nulled after disconnecting, so we need to stop early.
 		return
-	var/mheight = WXH_TO_HEIGHT(owned_by?.MeasureText(complete_text, null, CHAT_MESSAGE_WIDTH))
+	// Measure the exact maptext string that will be drawn, so the skin's .maptext font size and line-height are included
+	var/mheight = WXH_TO_HEIGHT(owned_by?.MeasureText(MAPTEXT(complete_text), null, CHAT_MESSAGE_WIDTH))
 	if(!mheight)
 		return
 	approx_lines = max(1, mheight / CHAT_MESSAGE_APPROX_LHEIGHT)
@@ -200,7 +201,7 @@
 	message.alpha = 0
 	message.pixel_y = owner.bound_height * 0.95
 	message.maptext_width = CHAT_MESSAGE_WIDTH
-	message.maptext_height = mheight
+	message.maptext_height = mheight * 1.25 // Extra headroom so larger skin maptext fonts and outlines are not clipped
 	message.maptext_x = (CHAT_MESSAGE_WIDTH - owner.bound_width) * -0.5
 	message.maptext = MAPTEXT(complete_text)
 
