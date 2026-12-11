@@ -529,8 +529,16 @@
 	min_val = 0.0
 	max_val = 1.0
 
-// If midnight has started by this time - upon finishing it, the core suppression will be available
+// If midnight has started by this time - upon finishing it, the core suppression will be available 如果在设定值之前开始午夜考验，那么完成午夜考验后，核心抑制将可用
 // In 1/10 of a second
 /datum/config_entry/number/suppression_time_limit
 	config_entry_value = 60 MINUTES
+	min_val = 0
+
+
+// If set to 1, the game will reach a game over state if every agent/officer dies during an ordeal or a 2nd+ trumpet
+// Also disables respawning during an ordeal if set to 1
+/datum/config_entry/number/can_game_over
+	config_entry_value = 0
+	max_val = 1
 	min_val = 0
