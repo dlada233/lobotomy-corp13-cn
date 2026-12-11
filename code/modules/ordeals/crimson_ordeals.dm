@@ -2,7 +2,8 @@
 /datum/ordeal/crimson_dawn
 	name = "血色的黎明"
 	flavor_name = "开始欢呼吧!"
-	announce_text = "让我们在这宛如风中残烛的生命里，纵情放一把大火吧!"
+	announce_text = "让我们在这宛如风中残烛的生命里，\
+	纵情放一把大火吧!"
 	end_announce_text = "活着，就是为了满足肉欲."
 	level = 1
 	reward_percent = 0.1
@@ -32,10 +33,10 @@
 	end_sound = 'sound/effects/ordeals/crimson_end.ogg'
 	level = 2
 	reward_percent = 0.15
-	spawn_places = 4
+	spawn_places = 2
 	spawn_amount = 1
 	spawn_type = /mob/living/simple_animal/hostile/ordeal/crimson_noon
-	place_player_multiplicator = 0.07
+	place_player_multiplicator = 0.12
 	spawn_player_multiplicator = 0.02
 	color = "#DC143C"
 
@@ -52,10 +53,10 @@
 	spawn_amount = 1
 	spawn_type = /mob/living/simple_animal/hostile/ordeal/crimson_noon/crimson_dusk
 	place_player_multiplicator = 0.05
-	spawn_player_multiplicator = 0
+	spawn_player_multiplicator = 0.02
 	color = "#DC143C"
 
-/datum/ordeal/simplecommander/crimson_midnight
+/datum/ordeal/simplespawn/crimson_midnight
 	name = "血色的午夜"
 	flavor_name = "高高高潮~!!!" // A Chorus of Saliva 原创考验，疑似来源于图书馆-奥斯瓦尔德之页，这里没有直译，选择了相关的技能名
 	announce_text = "丢开只是念叨着“总有一天”的空头支票，来一场已然成为现实的盛大演出吧!!!"
@@ -65,7 +66,8 @@
 	announce_sound = 'sound/effects/ordeals/crimson_start.ogg'
 	end_sound = 'sound/effects/ordeals/crimson_end.ogg'
 	color = "#DC143C"
-	boss_type = list(/mob/living/simple_animal/hostile/ordeal/crimson_tent)
-	grunt_type = list(/mob/living/simple_animal/hostile/ordeal/crimson_noon/crimson_midnight)
-	boss_amount = 2
-	grunt_amount = 1
+	spawn_places = 2
+	spawn_amount = 1
+	spawn_type = /mob/living/simple_animal/hostile/ordeal/crimson_tent
+	place_player_multiplicator = 0.05
+	spawn_player_multiplicator = 0
