@@ -87,7 +87,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	var/list/custom_names = list()
 	var/preferred_ai_core_display = "Blue"
 	var/prefered_security_department = SEC_DEPT_NONE
-	var/prefered_agent_department = "None"
+	var/prefered_employee_department = "None"
 	var/prefered_sephirah_department = "Control"
 	var/prefered_sephirah_bodytype = "Humanoid"
 	var/prefered_sephirah_boxcolor = "555"
@@ -1669,7 +1669,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 				if("agent_dept")
 					var/department = input(user, "Choose your preferred agent department:", "Agent Departments") as null|anything in GLOB.agent_depts_prefs
 					if(department)
-						prefered_agent_department = department
+						prefered_employee_department = department
 
 				// The lore stuff
 				if("district")
