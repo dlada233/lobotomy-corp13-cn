@@ -38,6 +38,10 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 	///Whether emotes will be displayed on runechat. Requires chat_on_map to have effect. Boolean.
 	var/see_rc_emotes = TRUE
 
+
+	/// On-Mob Backpack Visibility default
+	var/backpack_visibility = TRUE
+
 	// Custom Keybindings
 	var/list/key_bindings = list()
 
@@ -646,6 +650,7 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			dat += "<br>"
 			dat += "<b>PDA颜色:</b> <span style='border:1px solid #161616; background-color: [pda_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=pda_color;task=input'>更改</a><BR>"
 			dat += "<b>PDA样式:</b> <a href='byond://?_src_=prefs;task=input;preference=pda_style'>[pda_style]</a><br>"
+			dat += "<b>[TeguTranslate("背包可见性", src)]:</b> <a href='byond://?_src_=prefs;task=input;preference=backpack_visibility'>[(backpack_visibility) ? TeguTranslate("开启", src): TeguTranslate("关闭", src)]</a><br>"
 			dat += "<br>"
 
 			dat += "<b>登录/登出广播:</b> <a href='byond://?_src_=prefs;preference=broadcast_login_logout'>[broadcast_login_logout ? "广播" : "不广播"]</a><br>"
@@ -1734,7 +1739,11 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 					if(!(new_lang in GLOB.allowed_client_languages)) // Invalid language
 						new_lang = CLIENT_LANGUAGE_ENGLISH
 					client_language = new_lang
-
+				if("backpack_visibility")
+					backpack_visibility = !backpack_visibility
+					if(ishuman(user) && user.client)
+						var/mob/living/carbon/human/H = user
+						H.update_inv_back()
 		else
 			switch(href_list["preference"])
 				if("publicity")

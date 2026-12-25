@@ -28,6 +28,29 @@
 	STR.max_w_class = WEIGHT_CLASS_NORMAL
 	STR.max_items = 21
 
+/obj/item/storage/backpack/examine(mob/user)
+	. = ..()
+	. += span_notice("Alt加左键背包来切换背包可见性.")
+
+// This is a simpler way to interface with the Preference that hides your backpack sprite. But like, you don't have to
+/obj/item/storage/backpack/AltClick(mob/user)
+	if(ishuman(user))
+		var/mob/living/carbon/human/our_wearer = user
+		if(!our_wearer || !istype(our_wearer))
+			return
+		var/client/C = our_wearer.client
+		if(!C || !C.prefs)
+			return
+		var/obj/item/storage/backpack/us = our_wearer.get_item_by_slot(ITEM_SLOT_BACK)
+		if(istype(us) && us == src) // If we're wearing this backpack on our back, proceed
+			var/user_choice = input(our_wearer, "你想要调整[name]可见性吗? 你也可以在角色设置改变此设置.", "背包可见性") as null|anything in list("可见" , "不可见")
+			switch(user_choice)
+				if("不可见")
+					C.prefs.backpack_visibility = FALSE
+				if("可见")
+					C.prefs.backpack_visibility = TRUE
+			our_wearer.update_inv_back()
+
 /*
  * Backpack Types
  */
@@ -408,7 +431,7 @@
 				return
 		///no food found: it bites you and loses some hp
 		var/affecting = user.get_bodypart(BODY_ZONE_CHEST)
-		user.deal_damage(60, BRUTE, def_zone = affecting)
+		user.deal_damage(60, BRUTE, flags = (DAMAGE_FORCED), def_zone = affecting)
 		hunger = initial(hunger)
 		playsound(src, 'sound/items/eatfood.ogg', 20, TRUE)
 		to_chat(user, "<span class='warning'>[name]啃起了你的后背！</span>")
